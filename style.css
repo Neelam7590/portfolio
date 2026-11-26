@@ -2995,6 +2995,7 @@ body.lightbox-open {
   box-shadow: 0 10px 26px var(--glow);
   transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out),
               background-color 0.3s var(--ease-out);
+  animation: fab-bounce 1.8s ease-in-out infinite;
 }
 
 .resume-fab svg {
@@ -4062,4 +4063,40 @@ body.lightbox-open {
 
 @media (prefers-reduced-motion: reduce) {
   .journey-badge--live::before { animation: none; }
+}
+
+.wa-float {
+  position: fixed;
+  right: 26px;
+  bottom: calc(138px + env(safe-area-inset-bottom, 0px));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 900;
+  transition: transform 0.2s ease;
+  animation: fab-bounce 1.8s ease-in-out infinite;
+}
+@keyframes fab-bounce {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+.wa-float:hover { transform: scale(1.08); }
+.wa-float:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }
+.wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float { transition: none; animation: none; }
+  .wa-float:hover { transform: none; }
+}
+@media print { .wa-float { display: none; } }
+@media (max-width: 600px) {
+  .wa-float {
+    right: 16px;
+    bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+  }
 }
