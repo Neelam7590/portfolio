@@ -4068,7 +4068,7 @@ body.lightbox-open {
 .wa-float {
   position: fixed;
   right: 26px;
-  bottom: calc(138px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(100px + env(safe-area-inset-bottom, 0px));
   width: 56px;
   height: 56px;
   border-radius: 50%;
